@@ -42,7 +42,7 @@
       var pct = active && audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
       bar.style.width = pct + "%";
       now.textContent = active ? fmt(audio.currentTime) : "0:00";
-      dur.textContent = active ? fmt(audio.duration) : "--:--";
+      dur.textContent = active ? fmt(audio.duration) : (p.dataset.dur ? fmt(parseFloat(p.dataset.dur)) : "--:--");
       p.querySelector(".pp").setAttribute("aria-label",
         (active && !audio.paused ? "إيقاف " : "تشغيل ") + (active ? "المقطع" : p.dataset.title));
     });
