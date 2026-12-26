@@ -30,6 +30,7 @@
   function arw(v) {
     return String(v).replace(/[0-9]/g, function (d) { return AR[+d]; });
   }
+  function fmtDur(t) { return fmt(Math.round(t)); }
   function fmt(t) {
     if (!isFinite(t) || t < 0) return "--:--";
     var m = Math.floor(t / 60);
@@ -47,7 +48,7 @@
       var pct = active && audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
       bar.style.width = pct + "%";
       now.textContent = active ? fmt(audio.currentTime) : fmt(0);
-      dur.textContent = active ? fmt(audio.duration) : (p.dataset.dur ? fmt(parseFloat(p.dataset.dur)) : "--:--");
+      dur.textContent = active ? fmtDur(audio.duration) : (p.dataset.dur ? fmtDur(parseFloat(p.dataset.dur)) : "--:--");
       p.querySelector(".pp").setAttribute("aria-label",
         (active && !audio.paused ? "إيقاف " : "تشغيل ") + (active ? "المقطع" : p.dataset.title));
     });
