@@ -205,3 +205,5 @@ section{padding:30px 0;border-bottom:1px solid var(--line)}
   .mini{right:330px}
   .topbar{padding-right:44px}
 }
+
+@media (min-width:900px){.topbar{-webkit-backdrop-filter:none;backdrop-filter:none}}
