@@ -17,6 +17,7 @@
   var idx = -1;
   var playlist = false;
   var rates = [1, 1.25, 1.5];
+  var rateLabels = ["١×", "١٫٢٥×", "١٫٥×"];
   var rateIdx = 0;
 
   var mini = document.getElementById("mini");
@@ -25,11 +26,15 @@
   var mpp = document.getElementById("mpp");
   var playAll = document.getElementById("playAll");
 
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function arw(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return AR[+d]; });
+  }
   function fmt(t) {
     if (!isFinite(t) || t < 0) return "--:--";
     var m = Math.floor(t / 60);
     var s = Math.floor(t % 60);
-    return m + ":" + (s < 10 ? "0" : "") + s;
+    return arw(m + ":" + (s < 10 ? "0" : "") + s);
   }
 
   function paint() {
@@ -41,7 +46,7 @@
       var dur = p.querySelector(".pdur");
       var pct = active && audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
       bar.style.width = pct + "%";
-      now.textContent = active ? fmt(audio.currentTime) : "0:00";
+      now.textContent = active ? fmt(audio.currentTime) : fmt(0);
       dur.textContent = active ? fmt(audio.duration) : (p.dataset.dur ? fmt(parseFloat(p.dataset.dur)) : "--:--");
       p.querySelector(".pp").setAttribute("aria-label",
         (active && !audio.paused ? "إيقاف " : "تشغيل ") + (active ? "المقطع" : p.dataset.title));
@@ -101,7 +106,7 @@
       rateIdx = (rateIdx + 1) % rates.length;
       audio.playbackRate = rates[rateIdx];
       players.forEach(function (q) {
-        q.querySelector(".rate").textContent = rates[rateIdx] + "×";
+        q.querySelector(".rate").textContent = rateLabels[rateIdx];
       });
     });
   });
@@ -192,7 +197,12 @@
       lastSrc = src;
       var f;
       try { f = decodeURIComponent(src.split('/').pop()); } catch (err) { f = src.split('/').pop(); }
-      var el = document.querySelector('[data-src="' + f + '"], [data-file="' + f + '"]');
+      var el = null;
+      var all = document.querySelectorAll('[data-src],[data-file]');
+      for (var i = 0; i < all.length; i++) {
+        var v = all[i].getAttribute('data-src') || all[i].getAttribute('data-file') || '';
+        if (v === f || v.slice(-(f.length + 1)) === '/' + f) { el = all[i]; break; }
+      }
       if (!el) return;
       if (Date.now() - userAt < 8000) return;
       var target = el.closest('article, section') || el;
