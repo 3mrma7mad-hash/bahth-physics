@@ -212,3 +212,9 @@ section{padding:30px 0;border-bottom:1px solid var(--line)}
 article,section{scroll-margin-top:84px}
 
 .foot .team{margin:6px 0 0;font-family:var(--ff-ui);font-size:.72rem;color:#7d8985;line-height:2}
+
+/* phone: comfortable touch targets */
+@media (max-width:900px){
+  .chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .rate,.player .rate{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}
