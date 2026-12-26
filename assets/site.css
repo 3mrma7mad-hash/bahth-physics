@@ -186,3 +186,22 @@ section{padding:30px 0;border-bottom:1px solid var(--line)}
   .subq{font-size:1.05rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* ---------- tablet: two-pane app layout ---------- */
+@media (min-width:900px){
+  body{padding-right:330px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .hero{max-width:1040px;padding-left:44px;padding-right:44px}
+  .hero h1{font-size:clamp(3.6rem,6vw,5.6rem)}
+  section{max-width:1040px;padding-left:44px;padding-right:44px}
+  .chips{position:fixed;top:0;right:0;bottom:0;width:330px;z-index:65;
+    display:flex;flex-direction:column;align-items:stretch;gap:2px;
+    overflow-y:auto;overflow-x:hidden;padding:20px 16px 90px;
+    background:var(--bg-soft);border-left:1px solid var(--line);
+    -webkit-mask-image:none;mask-image:none}
+  .chips::before{content:"الفهرس";font-family:var(--ff-ui);font-size:.7rem;letter-spacing:.14em;
+    color:var(--mut);margin:0 6px 10px}
+  .chip{border:0;padding:10px 12px;text-align:right;white-space:normal;font-size:.8rem}
+  .mini{right:330px}
+  .topbar{padding-right:44px}
+}
